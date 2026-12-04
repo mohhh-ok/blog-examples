@@ -1,0 +1,5 @@
+body = cyl(0.4, 0.9, segs=64)
+  | bevel(bottom_rim, 0.06, segs=3)
+  | shell(0.04, open_top=true)
+handle = arc_tube(center=(0.4,0,0.0), rx=0.22, rz=0.25, start=-90, end=90, r=0.04)
+mug = body | add(handle) | mat("ceramic", color=(0.85,0.35,0.25), roughness=0.4)

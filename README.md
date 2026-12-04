@@ -19,6 +19,7 @@
 - [2026/10-21-stt-realtime-japanese](./2026/10-21-stt-realtime-japanese/) — FLEURS の日本語 40 本を ElevenLabs Scribe v2 Realtime と Soniox stt-rt-v5（max_endpoint_delay_ms 500 / 2000）に実時間で流し、文字誤り率・文の途中での区切れ・話し終わりから確定までの時間を比較
 - [2026/10-24-turnstile-cross-site-iframe](./2026/10-24-turnstile-cross-site-iframe/) — 他社サイト（lvh.me）に置いた自前ドメインの iframe の中で Cloudflare Turnstile を描画し、Chrome 156・Safari 27 で token の取得と Siteverify の hostname（iframe 側になる）を確認。設置先に直接出すと 110200、Playwright で動かすと 600010
 - [2026/11-05-elevenlabs-question-mark](./2026/11-05-elevenlabs-question-mark/) — ElevenLabs eleven_v4_turbo の日本語 TTS で、言い切りの形の問いの文末が全角「？」では上がらず半角「?」では上がる件。送る直前の置き換えの関数と、最後の有声区間の F0 の上がり（半音）の測り方
+- [2026/12-04-forma-trial](./2026/12-04-forma-trial/) — Rust 製の 3D モデリングエンジン forma v0.4.5 で作った板の部品・マグ・ボルト・文字の板・花瓶の .forma 5 本
 
 ## Secret スキャン
 

@@ -1,0 +1,5 @@
+units("mm")
+head = cyl(8, 5, segs=6) | bevel(top_rim, 0.8)
+shank = cyl(4, 6, z0=-6)
+threads = thread(3.4, 4, 1.25, 16) | move(0, 0, -26)
+bolt = head | add(shank) | add(threads) | mat("steel", color=(0.7,0.7,0.72), metallic=0.9, roughness=0.3)
