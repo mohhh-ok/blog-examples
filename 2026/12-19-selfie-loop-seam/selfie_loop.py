@@ -7,7 +7,7 @@
   measure: 作ったループのつなぎ目を測る (動く所だけの差と、RIFE の flow による動きの速さ・動きの変わり方)
 
 比べるのは動く所だけ (時間方向の明るさの揺れが大きい画素を広げた印。カメラ固定が前提)。画面全体の PSNR は動かない壁に薄められて、
-人の跳びが数字に出ない (1 回目の版で「ぎゅん」と動いたのに、全体の PSNR では普通の 1 コマ分に見えた)。
+人の跳びが数字に出ない。
 
 ffmpeg と numpy を使う。make・measure は torch と Practical-RIFE 4.25 の train_log (IFNet_HDv3.py・flownet.pkl) も使う。
 """
@@ -234,7 +234,7 @@ class Rife:
 
 def measure(loop: np.ndarray, mask: np.ndarray, rife: Rife, zone: list[int]) -> dict:
     """ループを 1 周として (最後 → 最初も含めて) 1 コマごとの動きを測り、つなぎ目の区間 zone (step の番号) と、それ以外を比べる。
-    step i はコマ i → i+1。speed: 動く所の動きの大きさ (px/コマ)。jerk: 前の step との動きの違いの大きさ (px/コマ、「ぎゅん」)。
+    step i はコマ i → i+1。speed: 動く所の動きの大きさ (px/コマ)。jerk: 前の step との動きの違いの大きさ (px/コマ。動きの向き・速さが急に変わると大きい)。
     diff: 動く所の明るさの差 (0〜255)。"""
     n = len(loop)
     flows = [rife.flow(loop[i], loop[(i + 1) % n]) for i in range(n)]
@@ -261,7 +261,6 @@ def measure(loop: np.ndarray, mask: np.ndarray, rife: Rife, zone: list[int]) -> 
     result = {"speed": summary(speed, zone_set), "jerk": summary(jerk, jerk_zone), "body_speed": summary(body_speed, zone_set),
               "body_jerk": summary(body_jerk, jerk_zone), "diff": summary(diff, zone_set)}
     # 合否の目安: つなぎ目の区間の動きの変わり方 (jerk・body_jerk) が、すぐ前後の自然な動きの PASS_RATIO 倍以下
-    # (1 回目の版は、話す・待機とも 5〜7 倍で、目で見て「ぎゅん」と動いた)
     result["pass"] = all(result[k]["ratio"] <= PASS_RATIO for k in ("jerk", "body_jerk"))
     series = {"speed": speed, "jerk": jerk, "body_speed": body_speed, "body_jerk": body_jerk, "diff": diff}
     result["per_step"] = {"zone_steps": sorted(zone_set), **{k: [round(float(x), 3) for x in v] for k, v in series.items()}}
