@@ -16,6 +16,10 @@ export function splitGraphemes(text: string, language: string): string[] {
   return Array.from(segmenter.segment(text), (segment) => segment.segment);
 }
 
+export function transcriptText(segments: readonly { text: string }[]): string {
+  return segments.map(segment => segment.text).join("");
+}
+
 export function editDistance(reference: string[], hypothesis: string[]): number {
   let previous = Array.from({ length: hypothesis.length + 1 }, (_, index) => index);
   for (let row = 1; row <= reference.length; row++) {

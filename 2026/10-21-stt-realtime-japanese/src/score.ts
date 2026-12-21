@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { decodeAudio } from "./audio.ts";
 import { readManifest } from "./manifest.ts";
-import { editDistance, normalizeText, splitGraphemes } from "./normalize.ts";
+import { editDistance, normalizeText, splitGraphemes, transcriptText } from "./normalize.ts";
 import type { FinalSegment } from "./providers/types.ts";
 
 type RunRecord = {
@@ -60,7 +60,7 @@ console.log(renderSummary(scored));
 function scoreRecord(record: RunRecord): ScoredItem {
   const item = manifest.get(record.id);
   if (item === undefined) throw new Error(`${record.id} is not in the manifest`);
-  const hypothesis = record.segments.map((segment) => segment.text).join("");
+  const hypothesis = transcriptText(record.segments);
   const referenceNormalized = normalizeText(item.text, record.language);
   const hypothesisNormalized = normalizeText(hypothesis, record.language);
   const referenceGraphemes = splitGraphemes(referenceNormalized, record.language);
