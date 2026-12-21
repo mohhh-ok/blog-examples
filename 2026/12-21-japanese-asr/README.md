@@ -1,5 +1,7 @@
 # Chrome、ElevenLabs、chibi-asr の日本語音声認識を比べる
 
+[日本語の音声認識を40本で比較した記事を読む](https://mohhh-ok.github.io/blog/posts/2026/12-21-aielevenlabschromechibi-asrで日本語の音声認識を比べた/)
+
 [40本の集計と文ごとの比較表](results.md)で、正解文と3方式の出力を見比べられます。2026年12月21日に、[10月21日の比較](../10-21-stt-realtime-japanese/)と同じ日本語の朗読音声を使い、どの方式にも固有名詞などのヒントを与えずに測りました。
 
 [ID 1644](results.md#id-1644) では、Chrome と ElevenLabs が正解の「しゃべる」を「喋る」と書いたため、文全体の編集距離はどちらも3です。[ID 1657](results.md#id-1657) では、chibi-asr の出力が「まず旅行代でなくしてください」となり、正解文で指示している連絡先の「旅行代理店」が分かりません。
