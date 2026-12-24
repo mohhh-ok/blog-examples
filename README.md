@@ -21,6 +21,7 @@
 - [2026/11-05-elevenlabs-question-mark](./2026/11-05-elevenlabs-question-mark/) — ElevenLabs eleven_v4_turbo の日本語 TTS で、言い切りの形の問いの文末が全角「？」では上がらず半角「?」では上がる件。送る直前の置き換えの関数と、最後の有声区間の F0 の上がり（半音）の測り方
 - [2026/12-04-forma-trial](./2026/12-04-forma-trial/) — Rust 製の 3D モデリングエンジン forma v0.4.5 で作った板の部品・マグ・ボルト・文字の板・花瓶の .forma 5 本
 - [2026/12-20-chibi-tts-vs-elevenlabs](./2026/12-20-chibi-tts-vs-elevenlabs/) — 読み分けが要る 30 文を chibi-tts と ElevenLabs eleven_v4 に読ませ、音素認識でかなに起こして漢字の読みを比較（22 文と 24 文）
+- [2026/12-24-opus-55-56-shorten](./2026/12-24-opus-55-56-shorten/) — Claude Opus 5.5 と 5.6 に架空の調査メモ（4,604 字）を 600 字の要約と 12 件の表にさせ、判断を誤らせる重い誤りがあった回を比較（まっさらな会話で各 20 回、約 10 万 5 千トークンの会話の後で各 10 回）
 
 ## Secret スキャン
 
