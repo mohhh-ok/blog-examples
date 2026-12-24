@@ -1,7 +1,7 @@
 """短くした文の誤りを全部挙げさせ、読む人の判断にどれだけ響くかで 3 段に分ける。採点する Sonnet 5.6 には、どちらのモデルの文かを知らせない。
 
 使い方:
-  python3 scripts/severity.py <回の組 (medium か long)>          採点する (1 つの文を 2 回。済んだ物は飛ばす)
+  python3 scripts/severity.py <回の組 (medium・high・long のどれか)>          採点する (1 つの文を 2 回。済んだ物は飛ばす)
   python3 scripts/severity.py <回の組> --sum    集計する
   python3 scripts/severity.py <回の組> --list   重さ 3 を付けた誤りを、引用付きで並べる
 20 項目の採点 (judge.py) は「何を落としたか」を数える。こちらは項目を決めずに誤りを探し、重さを付ける。

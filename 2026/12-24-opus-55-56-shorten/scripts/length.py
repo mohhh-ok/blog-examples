@@ -1,4 +1,4 @@
-"""字数を、改行・空白・記号込みと、それらを除いた数の両方で出す。使い方: python3 scripts/length.py <回の組 (medium か long)>"""
+"""字数を、改行・空白・記号込みと、それらを除いた数の両方で出す。使い方: python3 scripts/length.py <回の組 (medium・high・long のどれか)>"""
 
 import re
 import statistics

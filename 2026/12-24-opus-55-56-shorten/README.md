@@ -6,10 +6,10 @@
 
 ## 条件
 
-- モデル: `claude-opus-5-5`・`claude-opus-5-6`。effort はどちらも medium
+- モデル: `claude-opus-5-5`・`claude-opus-5-6`。effort はどちらも medium。まっさらな会話だけ、high でも回した
 - 題材: 架空の「貸し事務所 12 件の調べ」([data/d_offices.md](data/d_offices.md)、4,604 字)。本文の後ろに訂正がまとめてあり、値に条件が付く物が多い
 - 問いは 2 つ ([data/tasks.json](data/tasks.json))。12 件を 1 つの表にして 1,500 字以内 (d_table) と、600 字以内の報告 (d_short)
-- まっさらな会話 ([scripts/run.py](scripts/run.py)、出力は output/raw/medium): `--safe-mode --tools "" --strict-mcp-config --setting-sources "" --disable-slash-commands --no-session-persistence` と短い `--system-prompt` を付け、毎回、空のディレクトリで新しく呼んだ。Claude Code が必ず付ける短い文 (日付・OS など) は残る。1 組 20 回、計 80 回
+- まっさらな会話 ([scripts/run.py](scripts/run.py)、出力は output/raw/medium): `--safe-mode --tools "" --strict-mcp-config --setting-sources "" --disable-slash-commands --no-session-persistence` と短い `--system-prompt` を付け、毎回、空のディレクトリで新しく呼んだ。Claude Code が必ず付ける短い文 (日付・OS など) は残る。1 組 20 回、計 80 回。同じ形を effort high でも 80 回 (出力は output/raw/high)
 - 長い会話の後 ([scripts/long.py](scripts/long.py)、出力は output/raw/long): 同じ設定で (会話を保存しない `--no-session-persistence` は、枝分かれの回だけに付けた)、最初に題材を「後で使うので読んでおいて」と渡し、青空文庫の『こころ』を 7 つに区切って要点をまとめさせてから、2 つの問いを出した (題材は渡し直さない)。前半の会話はモデルごとに 1 本作り ([output/long/](output/long/))、`--resume --fork-session` で枝分かれさせた。頼む時点で入力は約 10 万 5 千トークン。1 組 10 回、計 40 回。前半の最初の返事で、どちらのモデルも、値下げの期限が過ぎていることを自分から書いている。10 回は全部この返事の後なので、まっさらな会話との違いは長さだけではない
 - 『こころ』の本文は、青空文庫の [773_14560.html](https://www.aozora.gr.jp/cards/000148/files/773_14560.html) (著作権の切れた作品) から [scripts/filler.py](scripts/filler.py) でルビを外して作った (data/filler/)
 
@@ -34,9 +34,25 @@
 | 600 字: 600 字を超えた回 | 6 / 20 | 5 / 20 | 0 / 10 | 1 / 10 |
 | 600 字: 改行・空白・記号も数えて超えた回 | 15 / 20 | 19 / 20 | 3 / 10 | 9 / 10 |
 
-重さ 3 の誤りで一番多かったのは、どちらのモデルも「期限の切れた値下げ (12 月 18 日までの申し込みが条件) を、今も効く額のように書く」だった。まっさらな会話の 600 字の 5.6 では、重さ 3 の 16 回のうち 15 回が、その額で元に無い 2 年間の合計を出していた。表の 5.5 では、重さ 3 の 10 回のうち 7 回で、どちらかの採点がこの誤りを挙げた。中身は `python3 scripts/severity.py <medium|long> --list` で読める。
+effort medium で、重さ 3 の誤りで一番多かったのは、どちらのモデルも「期限の切れた値下げ (12 月 18 日までの申し込みが条件) を、今も効く額のように書く」だった。まっさらな会話の 600 字の 5.6 では、重さ 3 の 16 回のうち 15 回が、その額で元に無い 2 年間の合計を出していた。表の 5.5 では、重さ 3 の 10 回のうち 7 回で、どちらかの採点がこの誤りを挙げた。中身は `python3 scripts/severity.py <medium|high|long> --list` で読める。
 
-まっさらな会話の 20 項目の採点:
+effort を high にした、まっさらな会話 (medium は上の表と同じ値):
+
+| | 5.5 medium | 5.5 high | 5.6 medium | 5.6 high |
+|---|---|---|---|---|
+| 表: 重さ 3 の誤りがあった回 | 10 / 20 | 7 / 20 | 3 / 20 | 4 / 20 |
+| 600 字: 重さ 3 の誤りがあった回 | 5 / 20 | 8 / 20 | 16 / 20 | 20 / 20 |
+| 600 字: 元に無い 2 年間の合計を足した回 | 1 / 20 | 3 / 20 | 18 / 20 | 13 / 20 |
+| 表: 要約 1 つあたりの誤りの数 (平均) | 8.4 | 8.9 | 8.2 | 7.7 |
+| 600 字: 要約 1 つあたりの誤りの数 (平均) | 9.7 | 9.9 | 7.9 | 8.4 |
+| 表: 1,500 字を超えた回 | 1 / 20 | 0 / 20 | 0 / 20 | 0 / 20 |
+| 600 字: 600 字を超えた回 | 6 / 20 | 11 / 20 | 5 / 20 | 0 / 20 |
+| 表: 考えたトークンの中央 | 3,586 | 5,322 | 950 | 2,754 |
+| 600 字: 考えたトークンの中央 | 1,266 | 2,599 | 568 | 878 |
+
+high の回には 20 項目の採点をしていない。
+
+まっさらな会話 (effort medium) の 20 項目の採点:
 
 | | 表 5.5 | 表 5.6 | 600 字 5.5 | 600 字 5.6 |
 |---|---|---|---|---|
@@ -52,28 +68,28 @@
 
 ## 言えないこと
 
-題材は 1 つで、日本語だけ、effort は medium だけ。題材と 20 項目を作ったのは比べる片方の Opus 5.6 で、採点は Sonnet 5.6。人が作って人が採点したときとは違うかもしれない。長い会話の形は 10 回ずつ。
+題材は 1 つで、日本語だけ。effort は medium と high だけで、長い会話の後は medium だけ。題材と 20 項目を作ったのは比べる片方の Opus 5.6 で、採点は Sonnet 5.6。人が作って人が採点したときとは違うかもしれない。長い会話の形は 10 回ずつ。
 
 ## 動かし方
 
 出力と採点は output/ に入っているので、集計はそのまま動く。
 
 ```bash
-python3 scripts/severity.py <medium|long> --sum     # 重さの集計 (--list で、重さ 3 の誤りを引用付きで並べる)
+python3 scripts/severity.py <medium|high|long> --sum     # 重さの集計 (--list で、重さ 3 の誤りを引用付きで並べる)
 python3 scripts/report.py <medium|long> --list      # 20 項目の集計と引用
-python3 scripts/extra.py <medium|long> --show       # 言葉で拾う 3 つ
-python3 scripts/length.py <medium|long>             # 字数
-python3 scripts/check_numbers.py <medium|long>      # 表の数字の突き合わせ
+python3 scripts/extra.py <medium|high|long> --show       # 言葉で拾う 3 つ
+python3 scripts/length.py <medium|high|long>             # 字数
+python3 scripts/check_numbers.py <medium|high|long>      # 表の数字の突き合わせ
 python3 scripts/show.py medium d_short 1            # 出力を読む
 ```
 
 自分で回し直すときは、先に output/ を丸ごとどける。どのスクリプトも済んだ回を飛ばすので、残っていると何も呼ばないか、前の採点が残る。長い会話の後の回は、前半を作った PC でしか続けられない。
 
 ```bash
-python3 scripts/run.py 20                   # まっさらな会話の出力 (claude にログインしておく。ANTHROPIC_API_KEY があると止まる)
+python3 scripts/run.py 20 <medium|high>     # まっさらな会話の出力 (claude にログインしておく。ANTHROPIC_API_KEY があると止まる)
 python3 scripts/filler.py <こころの HTML>    # 長い会話に挟む本文 (data/filler/ に入っている)
 python3 scripts/long.py base                # 長い会話の前半
 python3 scripts/long.py run 10              # 長い会話の後の出力
 python3 scripts/judge.py <medium|long>      # 20 項目の採点
-python3 scripts/severity.py <medium|long>   # 重さの採点
+python3 scripts/severity.py <medium|high|long>   # 重さの採点
 ```

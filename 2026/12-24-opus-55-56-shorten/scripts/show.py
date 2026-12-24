@@ -1,4 +1,4 @@
-"""出力を読む。使い方: python3 scripts/show.py <回の組 (medium か long)> <頼み (d_table か d_short)> <番号>"""
+"""出力を読む。使い方: python3 scripts/show.py <回の組 (medium・high・long のどれか)> <頼み (d_table か d_short)> <番号>"""
 
 import sys
 

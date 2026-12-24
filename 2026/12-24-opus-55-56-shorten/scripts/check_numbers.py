@@ -1,6 +1,6 @@
 """表の 1 行ごとに、数字が全部その物件の元の値 (か、家賃と共益費の合計) にあるかを、AI を使わずに見る。
 
-使い方: python3 scripts/check_numbers.py <回の組 (medium か long)>
+使い方: python3 scripts/check_numbers.py <回の組 (medium・high・long のどれか)>
 別の物件の値が入った・訂正の前の値が残った・元に無い値を書いた、の 3 つを拾う。拾った物は人が元と照らす。
 """
 
