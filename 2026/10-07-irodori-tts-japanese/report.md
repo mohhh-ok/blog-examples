@@ -74,7 +74,7 @@
 
 ## 聴き比べ用のファイル
 
-`~/Downloads/irodori-eval/` に、同じ文の Irodori と Fish のペアを置いた (B の run1、C、R、N の計 117 文 × 2 本、参照音声 2 本)。`README.md` に文の一覧があり、どちらかが不正解と判定された文に ★ を付けている。イントネーションは数値で測っていない。
+`output/` に、同じ文の Irodori と Fish のペアを 5 文分置いた (B の run1、c1、r014、n01、n04)。ほかの文は `eval_irodori.py` と `gen_fish.py` で生成して聴く。どの文が不正解と判定されたかは `results/scores.json` の `rows` にある。イントネーションは数値で測っていない。
 
 耳で確かめたい行:
 
