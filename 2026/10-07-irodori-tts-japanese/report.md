@@ -74,9 +74,9 @@
 
 ## 聴き比べ用のファイル
 
-`output/` に、同じ文の Irodori と Fish のペアを 5 文分置いた (B の run1、c1、r014、n01、n04)。ほかの文は `eval_irodori.py` と `gen_fish.py` で生成して聴く。どの文が不正解と判定されたかは `results/scores.json` の `rows` にある。イントネーションは数値で測っていない。
+`output/` に、同じ文の Irodori と Fish のペアを 5 文分置いた (B の run1 (R10)、c1、r014、n01、n04)。ほかの文の音声は入れていない。参照音声は非公開なので、`eval_irodori.py` と `gen_fish.py` で生成するには自分の参照音声とその書き起こし (`texts.py` の `REF_TEXTS`) が要り、出る音声は今回判定したものとは別になる。R と N の判定は `results/scores.json` の `rows` にある。イントネーションは数値で測っていない。
 
-耳で確かめたい行:
+耳で確かめたい行 (`output/` に音声があるのは n01 と、Fish の B の run1 だけ):
 
 - Irodori n01「14時30分」(チュウヨウジと書き起こされた)
 - Irodori c4「一日中」(イチネンチジュウと書き起こされた)、c2「早急」(ソッキュウと書き起こされた)
