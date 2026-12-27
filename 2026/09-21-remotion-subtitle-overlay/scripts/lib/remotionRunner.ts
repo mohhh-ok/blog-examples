@@ -15,6 +15,10 @@ const execFileAsync = promisify(execFile);
 const FFMPEG_BIN = process.env["FFMPEG_BIN"] ?? "ffmpeg";
 const ENTRY_POINT = path.join(import.meta.dir, "..", "..", "src", "index.ts");
 
+// 書き出しの色空間。指定しないと Remotion 4.0.551 は matrix を書かずに BT.601 で
+// 書き出し、P を読み直す Y でブラウザが BT.709 と見なして色がずれる。
+const COLOR_SPACE = "bt709";
+
 async function statOrNull(filePath: string): Promise<number | null> {
   try {
     const stat = await fs.stat(filePath);
@@ -86,6 +90,7 @@ export async function renderScene(args: {
       composition,
       serveUrl: bundleLocation,
       codec: "h264",
+      colorSpace: COLOR_SPACE,
       outputLocation: outputPath,
       inputProps: sceneProps,
       overwrite: true,
@@ -163,6 +168,7 @@ export async function renderTransparentSubtitles(args: {
       proResProfile: codec === "prores" ? "4444" : undefined,
       imageFormat: "png",
       pixelFormat,
+      colorSpace: COLOR_SPACE,
       outputLocation: outputPath,
       inputProps: subtitlesOnlyProps,
       overwrite: true,

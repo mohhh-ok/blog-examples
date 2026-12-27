@@ -111,7 +111,8 @@ X・Y・Z はすべて同じ字幕コンポーネント (`src/subtitles/Subtitle
 
 ## 前提
 
-- ランタイムは [bun](https://bun.sh/)。Remotion は `4.0.459` に固定
+- ランタイムは [bun](https://bun.sh/)。Remotion は `4.0.551` に固定
+  (`results/` の計測は `4.0.459` で行った。脆弱性の修正で後から上げている)
 - ffmpeg / ffprobe は既定で PATH 上のものを使う (libx264・libvpx-vp9・prores_ks
   が有効なビルドが必要)。別の場所にある場合は環境変数 `FFMPEG_BIN` /
   `FFPROBE_BIN` でパスを上書きする
