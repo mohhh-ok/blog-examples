@@ -24,6 +24,10 @@
 - [2026/12-24-opus-55-56-shorten](./2026/12-24-opus-55-56-shorten/) — Claude Opus 5.5 と 5.6 に架空の調査メモ（4,604 字）を 600 字の要約と 12 件の表にさせ、判断を誤らせる重い誤りがあった回を比較（まっさらな会話で各 20 回、約 10 万 5 千トークンの会話の後で各 10 回）
 - [2026/12-27-tinyasr-vs-chibi-asr](./2026/12-27-tinyasr-vs-chibi-asr/) — 端末の中で動く TinyASR と chibi-asr に FLEURS の日本語 690 本と合成音声 60 本を聞かせ、文字誤り率と速さを比較
 
+## 依存の脆弱性
+
+`.claude/skills/daily/SKILL.md` に、毎日の確認と直し方、直せないと確かめた物を置いています。
+
 ## Secret スキャン
 
 [gitleaks](https://github.com/gitleaks/gitleaks) を設定済み。
