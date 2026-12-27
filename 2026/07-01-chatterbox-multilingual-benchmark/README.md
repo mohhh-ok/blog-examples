@@ -29,6 +29,9 @@ uv sync
 
 初回のみ Chatterbox weights (~2GB) を HF hub から DL。以降は `~/.cache/huggingface` に cache。
 
+`results/` の計測は torch 2.6.0・transformers 5.2.0 で行った。脆弱性の修正で後から上げていて、
+今の版で作り直すと声の高さが数 Hz 変わる。
+
 ## 走らせる
 
 ```bash

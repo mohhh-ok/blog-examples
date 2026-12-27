@@ -11,8 +11,8 @@ import sys
 import time
 from pathlib import Path
 
+import soundfile as sf
 import torch
-import torchaudio
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -65,7 +65,7 @@ def main() -> None:
         wav = model.generate(text, language_id=LANG_MAP[lang], audio_prompt_path=ref_path)
         if wav.dim() == 1:
             wav = wav.unsqueeze(0)
-        torchaudio.save(str(out), wav.cpu(), model.sr)
+        sf.write(str(out), wav.squeeze(0).cpu().numpy(), model.sr, subtype="FLOAT")
         print(f"[{lang}] {out.name} ({time.time() - t:.1f}s, {wav.shape[-1] / model.sr:.2f}s @ {model.sr}Hz)", flush=True)
 
 
