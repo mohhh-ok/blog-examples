@@ -69,4 +69,4 @@ uv run python scripts/summarize.py
 
 ## 依存関係のセキュリティについて
 
-`uv.lock` は**記事執筆時点 (2026-07) のベンチ環境をそのまま再現するためのスナップショット**であり、意図的に更新していません (torch / transformers / diffusers は chatterbox 側の固定制約と密結合で、更新するとベンチ自体が再現できなくなる)。このため Dependabot が指摘する既知脆弱性が含まれます。ローカルの隔離環境で、信頼できるモデルのみを対象に実行してください。サーバーとして公開する用途を想定したコードではありません。
+`uv.lock` は、脆弱性の修正のために記事の計測の後で更新しています。chatterbox-tts 0.1.7 が古い版に固定している torch・transformers・diffusers は、`pyproject.toml` の `override-dependencies` で上げています。計測したときの環境は、コミット `7564589` の `uv.lock` にあります（既知の脆弱性を含みます）。残っている物は、リポの `.claude/skills/daily/SKILL.md` の「直せないと確かめた物」に書いています。ローカルの隔離環境で、信頼できるモデルのみを対象に実行してください。サーバーとして公開する用途を想定したコードではありません。

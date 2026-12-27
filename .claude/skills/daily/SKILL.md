@@ -30,7 +30,7 @@ lock は記事のディレクトリごとに分かれている。GitHub のア�
 
 | 物 | 理由 | 外せるかの確かめ方 |
 |---|---|---|
-| `2026/07-01-chatterbox-multilingual-benchmark` の `torch`・`torchaudio`・`transformers`・`safetensors`・`diffusers`・`gradio` | `chatterbox-tts` 0.1.7 が、脆弱性のある版に `==` で固定している（https://github.com/advisories/GHSA-63cw-57p8-fm3p 、https://github.com/advisories/GHSA-p9cj-vqc4-6qf6 、https://github.com/advisories/GHSA-98h9-4798-4q5v ）。`gradio` は Pillow 13 と、`transformers` が求める `huggingface-hub` 2 を受け入れる版にするため | `curl -s https://pypi.org/pypi/chatterbox-tts/json` の `info.requires_dist` で、`torch` が 2.10 以上、`transformers` が 5.25 以上、`diffusers` が 0.38 以上になる |
+| `2026/07-01-chatterbox-multilingual-benchmark` の `torch`・`torchaudio`・`transformers`・`safetensors`・`diffusers`・`gradio` | `chatterbox-tts` 0.1.7 が、脆弱性のある版に `==` で固定している（https://github.com/advisories/GHSA-63cw-57p8-fm3p 、https://github.com/advisories/GHSA-p9cj-vqc4-6qf6 、https://github.com/advisories/GHSA-98h9-4798-4q5v ）。`gradio` は Pillow 13 と、`transformers` が求める `huggingface-hub` 2 を受け入れる版にするため。`safetensors` は、上げた `transformers`・`diffusers` が 0.8 以上を求めるため | `curl -s https://pypi.org/pypi/chatterbox-tts/json` の `info.requires_dist` で、`torch` が 2.10 以上、`transformers` が 5.25 以上、`diffusers` が 0.38 以上になる |
 
 同じディレクトリの `scripts/pkg_resources.py` は、`resemble-perth` 1.0.1 が使う `pkg_resources` の代わり。`setuptools` 82 で無くなり、82 より前には脆弱性がある。`resemble-perth` の新しい版が `pkg_resources` を使わなくなったら消す。
 
