@@ -20,26 +20,27 @@ lock は記事のディレクトリごとに分かれている。GitHub のア�
 
 1. 上げる前に、当たったディレクトリの「確かめ」を流して結果を取る
 2. 当たったパッケージだけを上げる
-   - Bun: `bun audit fix --dry-run` で中身を見てから `bun audit fix`。親の指定で止まる物は `bun why <パッケージ>` で親を見て、親を上げる
+   - Bun: `bun audit fix --dry-run` で中身を見てから `bun audit fix`。親の指定で止まる物は `bun why <パッケージ>` で親を見て、親を上げる。親の最新版も脆弱性のある版に固定しているときは、`package.json` の `overrides` で上げ、下の表に足す
    - uv: `uv lock --upgrade-package <パッケージ>`。親の指定で止まる物は `pyproject.toml` の `[tool.uv]` の `override-dependencies` で上げ、下の表に足す
 3. lock の差分を読む。同じパッケージの版が新しく分かれていないか、組で使う物の片方だけが上がっていないか（`remotion` と `@remotion/*`、`react` と `react-dom`、`torch` と `torchaudio`）を見る
 4. 「確かめ」と 1 をもう一度流す
 5. 記事の計測に使った版と変わるときは、`results/` は書き換えず、README に計測したときの版を残す
 
-### `override-dependencies` で上げている物
+### `override-dependencies`・`overrides` で上げている物
 
 | 物 | 理由 | 外せるかの確かめ方 |
 |---|---|---|
 | `2026/07-01-chatterbox-multilingual-benchmark` の `torch`・`torchaudio`・`transformers`・`safetensors`・`diffusers`・`gradio` | `chatterbox-tts` 0.1.7 が、脆弱性のある版に `==` で固定している（https://github.com/advisories/GHSA-63cw-57p8-fm3p 、https://github.com/advisories/GHSA-p9cj-vqc4-6qf6 、https://github.com/advisories/GHSA-98h9-4798-4q5v ）。`gradio` は Pillow 13 と、`transformers` が求める `huggingface-hub` 2 を受け入れる版にするため。`safetensors` は、上げた `transformers`・`diffusers` が 0.8 以上を求めるため | `curl -s https://pypi.org/pypi/chatterbox-tts/json` の `info.requires_dist` で、`torch` が 2.10 以上、`transformers` が 5.25 以上、`diffusers` が 0.38 以上になる |
+| `2026/09-21-remotion-subtitle-overlay` の `ws` | `@remotion/renderer` が、4.0.552 まで脆弱性のある 8.23.0 に固定している（https://github.com/advisories/GHSA-rx28-c24h-x234 、https://github.com/advisories/GHSA-w7p6-25gg-jppr 、https://github.com/advisories/GHSA-8862-65x6-997w 、https://github.com/advisories/GHSA-25qv-j4h4-x525 ） | `npm view @remotion/renderer dependencies.ws` が 8.23.4 以上になったら、`remotion` と `@remotion/*` をその版にそろえて上げ、`overrides` を消す |
 
-同じディレクトリの `scripts/pkg_resources.py` は、`resemble-perth` 1.0.1 が使う `pkg_resources` の代わり。`setuptools` 82 で無くなり、82 より前には脆弱性がある。`resemble-perth` の新しい版が `pkg_resources` を使わなくなったら消す。
+`2026/07-01-chatterbox-multilingual-benchmark` の `scripts/pkg_resources.py` は、`resemble-perth` 1.0.1 が使う `pkg_resources` の代わり。`setuptools` 82 で無くなり、82 より前には脆弱性がある。`resemble-perth` の新しい版が `pkg_resources` を使わなくなったら消す。
 
 ### 直せないと確かめた物
 
 | 物 | 理由 | 確かめ方 |
 |---|---|---|
 | `2025/04-24-pgvector-drizzle` の esbuild 0.18.20（https://github.com/advisories/GHSA-67mh-4wv8-2f99 、moderate、開発用） | drizzle-kit が引く `@esbuild-kit/core-utils` が `~0.18.20` に固定している。esbuild の開発サーバーの脆弱性で、このコードは esbuild のサーバーを使わない | `npm view drizzle-kit dependencies --json` から `@esbuild-kit/esm-loader` が消えたら、drizzle-kit を上げる |
-| `2026/07-01-chatterbox-multilingual-benchmark` の Pillow 13.0.0（https://github.com/advisories/GHSA-rr9w-vmjp-9cg9 、medium） | 修正の入った版が出ていない。ImageMath の割り算で落ちる件で、このコードは画像を扱わない | `gh api /advisories/GHSA-rr9w-vmjp-9cg9 --jq '.vulnerabilities[].first_patched_version'` が `null` でなくなったら、その版へ上げる |
+| `2026/07-01-chatterbox-multilingual-benchmark` の Pillow 13.0.0（https://github.com/advisories/GHSA-rr9w-vmjp-9cg9 、medium） | 修正の入った版が出ていない。ImageMath の割り算で落ちる件で、このコードは画像を扱わない | `gh api /advisories/GHSA-rr9w-vmjp-9cg9 --jq '.vulnerabilities[].first_patched_version'` に版が出たら（空の行なら修正版は無い）、その版へ上げる |
 
 ## 3. 確かめ
 
@@ -57,4 +58,4 @@ lock は記事のディレクトリごとに分かれている。GitHub のア�
 
 ## 5. 報告
 
-直した物・`main` に入ったか・`override-dependencies` と直せない物の変化だけを報告する。当たりも変化も無い日は「脆弱性なし」の 1 行にする。
+直した物・`main` に入ったか・`override-dependencies`・`overrides` と直せない物の変化だけを報告する。当たりも変化も無い日は「脆弱性なし」の 1 行にする。
